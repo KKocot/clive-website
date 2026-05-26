@@ -111,8 +111,10 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
   .tui-panel__separator,
   .tui-panel__bottom-bar {
     display: flex;
-    align-items: center;
     line-height: 0;
+    height: var(--_border-width);
+    position: relative;
+    z-index: 1;
   }
 
   .tui-panel__h-rule {
@@ -127,6 +129,7 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
    * Corners — CSS box-drawing via borders
    * ------------------------------------------------------------ */
   .tui-panel__corner {
+    position: absolute;
     display: block;
     width: 8px;
     height: 8px;
@@ -135,6 +138,8 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
 
   /* Top-left */
   .tui-panel__corner--tl {
+    top: 0;
+    left: 0;
     border-top: var(--_border-width) solid var(--_border-color);
     border-left: var(--_border-width) solid var(--_border-color);
     border-top-left-radius: var(--tui-radius);
@@ -142,6 +147,8 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
 
   /* Top-right */
   .tui-panel__corner--tr {
+    top: 0;
+    right: 0;
     border-top: var(--_border-width) solid var(--_border-color);
     border-right: var(--_border-width) solid var(--_border-color);
     border-top-right-radius: var(--tui-radius);
@@ -149,6 +156,9 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
 
   /* Middle-left (T-junction) */
   .tui-panel__corner--ml {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
     border-left: var(--_border-width) solid var(--_border-color);
     border-top: var(--_border-width) solid transparent;
     border-bottom: var(--_border-width) solid transparent;
@@ -156,6 +166,9 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
 
   /* Middle-right (T-junction) */
   .tui-panel__corner--mr {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
     border-right: var(--_border-width) solid var(--_border-color);
     border-top: var(--_border-width) solid transparent;
     border-bottom: var(--_border-width) solid transparent;
@@ -163,6 +176,8 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
 
   /* Bottom-left */
   .tui-panel__corner--bl {
+    bottom: 0;
+    left: 0;
     border-bottom: var(--_border-width) solid var(--_border-color);
     border-left: var(--_border-width) solid var(--_border-color);
     border-bottom-left-radius: var(--tui-radius);
@@ -170,6 +185,8 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
 
   /* Bottom-right */
   .tui-panel__corner--br {
+    bottom: 0;
+    right: 0;
     border-bottom: var(--_border-width) solid var(--_border-color);
     border-right: var(--_border-width) solid var(--_border-color);
     border-bottom-right-radius: var(--tui-radius);
@@ -283,4 +300,5 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
       padding: var(--space-1) var(--space-3);
     }
   }
+
 </style>
