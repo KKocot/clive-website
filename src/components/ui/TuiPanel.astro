@@ -5,6 +5,7 @@ interface Props {
   statusRight?: string;
   class?: string;
   id?: string;
+  connected?: "top" | "bottom" | "both" | "none";
 }
 
 const {
@@ -13,7 +14,11 @@ const {
   statusRight,
   class: className,
   id,
+  connected = "none",
 } = Astro.props;
+
+const connectedTop = connected === "top" || connected === "both";
+const connectedBottom = connected === "bottom" || connected === "both";
 
 const hasStatus = !!(statusLeft || statusRight);
 const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.random().toString(36).slice(2, 8)}` : undefined;
@@ -23,6 +28,8 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
   class:list={["tui-panel", "reveal-scroll", className]}
   id={id}
   aria-labelledby={titleId}
+  data-connected-top={connectedTop || undefined}
+  data-connected-bottom={connectedBottom || undefined}
 >
   {title && (
     <div class="tui-panel__title-bar" aria-hidden="true">
@@ -301,4 +308,23 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
     }
   }
 
+  .tui-panel[data-connected-bottom] {
+    margin-block-end: calc(-1 * var(--_border-width));
+  }
+
+  .tui-panel[data-connected-bottom] .tui-panel__corner--bl {
+    border-bottom-left-radius: 0;
+  }
+
+  .tui-panel[data-connected-bottom] .tui-panel__corner--br {
+    border-bottom-right-radius: 0;
+  }
+
+  .tui-panel[data-connected-top] .tui-panel__corner--tl {
+    border-top-left-radius: 0;
+  }
+
+  .tui-panel[data-connected-top] .tui-panel__corner--tr {
+    border-top-right-radius: 0;
+  }
 </style>
