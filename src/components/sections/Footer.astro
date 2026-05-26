@@ -1,8 +1,5 @@
 ---
 import { LINKS } from "../../config/links";
-
-const currentYear = new Date().getFullYear();
-const VERSION = "v1.28.8.1";
 ---
 
 <footer class="tmux-status" role="contentinfo">
@@ -13,12 +10,9 @@ const VERSION = "v1.28.8.1";
         class="tmux-status__link"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Clive ${VERSION} — releases on GitLab`}
-        >[clive {VERSION}]</a
+        aria-label="Clive — releases on GitLab"
+        >[clive]</a
       ></span
-    ><span class="tmux-status__sep" aria-hidden="true">│</span><span
-      class="tmux-status__segment"
-      >© {currentYear}</span
     ><span class="tmux-status__sep" aria-hidden="true">│</span><a
       href={LINKS.MIT_LICENSE}
       target="_blank"
