@@ -18,5 +18,5 @@ export const LINKS = {
   HIVE_DOCS: "https://developers.hive.io/",
   BEEKEEPER: "https://gitlab.syncad.com/hive/beekeepy",
   WAX: "https://gitlab.syncad.com/hive/wax",
-  BLOCKCHAIN_WARES: "https://blockchain-wares.vercel.app/",
+  BLOCKCHAIN_WARES: "https://blockchainwares.com.pl/",
 } as const;
