@@ -29,3 +29,6 @@ pnpm-debug.log*
 # Turbo
 .turbo/
 .vercel
+
+# test artifacts
+test-results/
