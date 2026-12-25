@@ -8,7 +8,6 @@ export default function BlogPosts() {
         tag="clive"
         limit={6}
         variant="grid"
-        hide={["body"]}
         linkTarget="https://blog.openhive.network"
       />
     </HiveProvider>
