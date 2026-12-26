@@ -39,7 +39,7 @@ pnpm preview
 
 ## Tech stack
 
-- [Astro 5](https://astro.build) — static site generator
+- [Astro 7](https://astro.build) — static site generator
 - [Tailwind CSS 4](https://tailwindcss.com) — CSS-first, via `@tailwindcss/vite`
 - [SolidJS](https://solidjs.com) — interactive islands (CopyButton, MobileNav, InstallTabs)
 - TypeScript strict mode
@@ -74,8 +74,8 @@ All hardcoded URLs (GitLab, install scripts, Hive ecosystem) are registered in
 
 ## Deployment
 
-Static build (`dist/`) — uploaded as-is, no SSR runtime required. Node 22+ at
-build time. Hosted on **Vercel**, configured in `vercel.json`.
+Static build (`dist/`) — uploaded as-is, no SSR runtime required. Node >=22.23.4
+at build time. Hosted on **Vercel**, configured in `vercel.json`.
 
 ### Vercel (production)
 
