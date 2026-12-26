@@ -49,8 +49,8 @@ pnpm preview
 ```
 clive-website/
 ├── public/
-│   ├── _headers         # Cloudflare Pages: CSP + cache headers
-│   ├── _redirects       # Cloudflare Pages: URL redirects
+│   ├── _headers         # Unused on Vercel (headers live in vercel.json)
+│   ├── _redirects       # Unused on Vercel
 │   ├── favicon.svg
 │   └── og-default.svg   # OpenGraph fallback image
 ├── src/
@@ -63,7 +63,7 @@ clive-website/
 │       ├── tokens.css   # Tailwind 4 @theme design tokens
 │       └── global.css   # @import "tailwindcss" entry point
 ├── astro.config.mjs
-├── wrangler.toml        # Cloudflare Pages project config
+├── vercel.json          # Vercel project config: build settings + headers
 └── tsconfig.json
 ```
 
@@ -75,10 +75,7 @@ All hardcoded URLs (GitLab, install scripts, Hive ecosystem) are registered in
 ## Deployment
 
 Static build (`dist/`) — uploaded as-is, no SSR runtime required. Node 22+ at
-build time (Astro 5). Two providers configured side-by-side: **Vercel**
-(primary) via `vercel.json` and **Cloudflare Pages** (alternative) via
-`public/_headers` + `wrangler.toml`. Both configs coexist — each platform
-ignores the other's files.
+build time. Hosted on **Vercel**, configured in `vercel.json`.
 
 ### Vercel (production)
 
@@ -104,110 +101,13 @@ Build settings (auto-detected from `vercel.json`):
 
 Headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy,
 Permissions-Policy, asset cache, sitemap content-type) are declared in
-`vercel.json` — Vercel ignores `public/_headers` and `public/_redirects`,
-those remain for the Cloudflare Pages fallback.
+`vercel.json` — Vercel ignores `public/_headers` and `public/_redirects`.
 
 Custom domain: Vercel dashboard → project → Settings → Domains → Add
 `clive.openhive.network`. CF DNS: `CNAME clive.openhive.network →
 cname.vercel-dns.com` (proxied off — DNS-only — for Vercel-managed SSL).
 Verify `site` in `astro.config.mjs` matches before the first prod deploy so
 sitemap links resolve correctly.
-
-### Cloudflare Pages (alternative)
-
-Static-first deploy on **Cloudflare Pages**. Build output (`dist/`) is uploaded
-as-is — no SSR runtime required. Node 22+ is required at build time (Astro 5).
-
-#### Option 1: Git integration (recommended)
-
-Connect the source repository directly to the Cloudflare Pages dashboard.
-
-1. **Cloudflare dashboard** → Workers & Pages → Create → Pages → Connect to Git.
-2. Pick the GitLab (`gitlab.syncad.com`) or GitHub mirror — see _Repo target_
-   below.
-3. Build settings:
-   - Framework preset: **Astro**
-   - Build command: `pnpm build`
-   - Build output directory: `dist`
-   - Root directory: _(leave empty)_
-4. Environment variables (Settings → Environment variables):
-   - `NODE_VERSION` = `22`
-   - `PNPM_VERSION` = `9` _(or pin to whatever `packageManager` declares)_
-5. Custom domain: `clive.openhive.network` → see _Custom domain_ below.
-
-Every push to `main` ships production; every other branch / MR creates a
-preview deployment under `<branch>.clive-website.pages.dev`.
-
-#### Repo target: GitLab vs GitHub mirror
-
-The canonical Clive source lives on `gitlab.syncad.com`. Cloudflare Pages
-supports both GitLab and GitHub Git integrations natively, so:
-
-- **Preferred:** connect Pages directly to the self-hosted GitLab project (no
-  extra moving parts, single source of truth).
-- **Fallback:** if `gitlab.syncad.com` is not reachable from the Cloudflare
-  build network or the team prefers GitHub-side CI, set up a one-way
-  read-only mirror (`gitlab` → `github`) and point Pages at the mirror. In
-  that case also add a GitHub Actions job that runs `pnpm install && pnpm
-  build && pnpm check && pnpm lint` on every PR for parity with GitLab CI.
-
-#### Option 2: Direct upload via Wrangler
-
-Useful for one-shot deploys, CI without Git integration, or local debugging
-of headers/redirects.
-
-```bash
-pnpm install
-pnpm deploy           # production
-pnpm deploy:preview   # preview branch
-```
-
-Requires:
-
-- `CLOUDFLARE_ACCOUNT_ID` env var (account ID of the org owning the project)
-- `CLOUDFLARE_API_TOKEN` env var with permission `Account → Cloudflare Pages: Edit`
-- The Pages project `clive-website` already created in the dashboard
-  (Wrangler will not auto-create it on first push).
-
-The project metadata lives in `wrangler.toml` at the repo root.
-
-#### Option 3: GitHub Actions (alternative)
-
-If we settle on the GitHub mirror, add `.github/workflows/deploy.yml` using
-`cloudflare/wrangler-action@v3` with `command: pages deploy dist
---project-name=clive-website`. Not committed yet — TODO once the repo target
-decision is made.
-
-#### Cache & security headers
-
-Configured declaratively in [`public/_headers`](./public/_headers):
-
-- `/_astro/*`, `/assets/*`, `*.svg`, `*.woff2` → `max-age=31536000, immutable`
-- `/` → `max-age=300, s-maxage=86400, stale-while-revalidate=86400`
-- `/sitemap-*.xml` → correct `Content-Type` + 1h browser / 1d edge cache
-- Global hardening: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options:
-  nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
-  `Permissions-Policy` denying camera/mic/geolocation.
-
-CSP currently includes `'unsafe-inline'` in `script-src` because Astro emits
-small inline bootstrap scripts (astro-island custom element, `client:visible`
-IntersectionObserver, Solid `_$HY` hydration registry). Tightening this to
-nonces or sha256 hashes is tracked as a TODO inside `_headers`.
-
-Redirect rules live in [`public/_redirects`](./public/_redirects). The site
-currently uses Astro's default `trailingSlash: 'ignore'`, so no redirects are
-needed; the file documents how to enable them if the policy changes.
-
-#### Custom domain (Cloudflare Pages)
-
-1. **DNS** (Cloudflare zone for `openhive.network`): add `CNAME
-   clive.openhive.network → clive-website.pages.dev`, proxied (orange cloud).
-2. **Pages dashboard** → project `clive-website` → Custom domains → Set up a
-   custom domain → enter `clive.openhive.network` → confirm.
-3. SSL: automatic via Cloudflare Universal SSL — no action required.
-4. Verify the canonical URL in `astro.config.mjs` (`site:
-   "https://clive.openhive.network"`) matches before the first production
-   deploy so sitemap links are correct.
 
 ## Deploy notes
 

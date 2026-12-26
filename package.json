@@ -14,8 +14,6 @@
     "check": "astro check",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "deploy": "pnpm build && wrangler pages deploy dist --project-name=clive-website",
-    "deploy:preview": "pnpm build && wrangler pages deploy dist --project-name=clive-website --branch=preview",
     "deploy:vercel": "vercel --prod",
     "deploy:vercel:preview": "vercel"
   },
@@ -65,7 +63,6 @@
     "prettier": "3.8.3",
     "prettier-plugin-astro": "0.14.1",
     "sharp": "0.34.5",
-    "typescript": "5.9.3",
-    "wrangler": "^4.0.0"
+    "typescript": "5.9.3"
   }
 }
