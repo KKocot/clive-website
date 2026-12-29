@@ -41,7 +41,7 @@ pnpm preview
 
 - [Astro 7](https://astro.build) — static site generator
 - [Tailwind CSS 4](https://tailwindcss.com) — CSS-first, via `@tailwindcss/vite`
-- [SolidJS](https://solidjs.com) — interactive islands (CopyButton, MobileNav, InstallTabs)
+- [SolidJS](https://solidjs.com) — interactive islands (BlogPosts, CopyButton, NavbarModeSwitch, TypewriterText, WorkflowTabs)
 - TypeScript strict mode
 
 ## Project structure
@@ -49,8 +49,7 @@ pnpm preview
 ```
 clive-website/
 ├── public/
-│   ├── _headers         # Cloudflare Pages format; CSP differs from vercel.json
-│   ├── _redirects       # Cloudflare Pages format; no rules defined
+│   ├── _headers         # Response headers, Cloudflare Pages format
 │   ├── favicon.svg
 │   └── og-default.svg   # OpenGraph fallback image
 ├── src/
@@ -84,8 +83,11 @@ automatically: pushes and pull requests do not trigger a deploy.
 
 Headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy,
 Permissions-Policy, asset cache, `.wasm` and sitemap content types) are defined
-in `vercel.json`, which takes effect only when the site is hosted on Vercel. On
-any other host, configure the same headers there.
+in two files: `vercel.json`, applied only on Vercel, and `public/_headers`
+(copied to `dist/`), applied only by hosts that read the Cloudflare Pages format.
+On any other host, configure the same headers there.
+
+When changing the CSP, update both files: the policy must be identical.
 
 ## Deploy notes
 
