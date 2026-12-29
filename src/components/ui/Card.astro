@@ -1,5 +1,6 @@
 ---
-type Glow = "none" | "blue" | "cyan" | "green" | "crimson" | "amber" | "hive" | "emerald" | "indigo";
+type Glow =
+  "none" | "blue" | "cyan" | "green" | "crimson" | "amber" | "hive" | "emerald" | "indigo";
 
 interface Props {
   title?: string;
@@ -9,19 +10,18 @@ interface Props {
 }
 
 const props: Props = Astro.props;
-const {
-  title,
-  glow = "none",
-  as: Tag = "article",
-  class: className,
-} = props;
+const { title, glow = "none", as: Tag = "article", class: className } = props;
 ---
 
 <Tag
   class:list={["card", "card--tui", `card--glow-${glow}`, className]}
   data-has-title={title ? "true" : "false"}
 >
-  {title && <span class="card__titlebar" aria-hidden="true">{title}</span>}
+  {title && (
+    <span class="card__titlebar" aria-hidden="true">
+      {title}
+    </span>
+  )}
   <div class="card__inner">
     <slot />
   </div>

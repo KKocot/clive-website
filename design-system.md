@@ -5,7 +5,7 @@
 > ADR (palette): 69fc7009e61d0c3b00cae5c4
 
 **Project:** Clive (Hive blockchain CLI/TUI wallet) — landing
-**Stack:** Astro 5 + Tailwind 4 (CSS-first `@theme`) + MDX + Shiki
+**Stack:** Astro 7 + Tailwind 4 (CSS-first `@theme`) + MDX + Shiki
 **Status:** Beta / WIP
 **Site type:** Marketing landing
 **Design direction:** CLI/TUI aesthetic — strona jest kontynuacja doswiadczenia TUI, nie odrebnym brandem
@@ -28,31 +28,31 @@ Voice: rzeczowy, krotki, techniczny. Eyebrow prefixes: `$` (akcje CLI), `//` (ko
 
 ### 2.1 Font stack
 
-| Rola | Font | Token |
-|---|---|---|
+| Rola              | Font                    | Token                              |
+| ----------------- | ----------------------- | ---------------------------------- |
 | Display/Headlines | JetBrains Mono Variable | `--font-display: var(--font-mono)` |
-| Body/UI | Inter | `--font-sans` |
-| Code blocks | JetBrains Mono Variable | `--font-mono` |
+| Body/UI           | Inter                   | `--font-sans`                      |
+| Code blocks       | JetBrains Mono Variable | `--font-mono`                      |
 
 > `--font-display` byl `Inter` — od 2026-05-07 wskazuje na `--font-mono`. H1 i nagłowki sekcji sa w 100% mono.
 
 ### 2.2 Mono headline metrics
 
-| Token | Wartosc | Powod |
-|---|---|---|
-| `--tracking-mono-display` | `-0.02em` | Kompensacja szerokich glifow mono |
-| `--leading-mono-display` | `1.08` | Zwiety leading dla display — TUI-like |
+| Token                     | Wartosc   | Powod                                 |
+| ------------------------- | --------- | ------------------------------------- |
+| `--tracking-mono-display` | `-0.02em` | Kompensacja szerokich glifow mono     |
+| `--leading-mono-display`  | `1.08`    | Zwiety leading dla display — TUI-like |
 
 H1 (`--text-6xl`/`--text-4xl` na mobile): mono lowercase, tracking `-0.02em`, leading `1.08`.
 H2 naglowki sekcji: prefiks `##` arialnie ukryty, mono lowercase.
 
 ### 2.3 Eyebrow/H2 prefixes (decorative, `aria-hidden="true"`)
 
-| Kontekst | Prefix | Przyklad |
-|---|---|---|
-| CLI-action (Install, skrypt) | `$` | `$ install` |
-| Komentarz/opis | `//` | `// why clive` |
-| Markdown heading | `##` | `## features` |
+| Kontekst                     | Prefix | Przyklad       |
+| ---------------------------- | ------ | -------------- |
+| CLI-action (Install, skrypt) | `$`    | `$ install`    |
+| Komentarz/opis               | `//`   | `// why clive` |
+| Markdown heading             | `##`   | `## features`  |
 
 Prefixes wrapowane w `<span aria-hidden="true">` lub implementowane przez `::before` pseudo — screen readery ich nie slysza.
 
@@ -66,21 +66,27 @@ Prefixes wrapowane w `<span aria-hidden="true">` lub implementowane przez `::bef
   line-height: var(--leading-mono-display);
   text-transform: lowercase;
 }
-.tag-bracket::before { content: "["; color: var(--color-primary-bright); }
-.tag-bracket::after  { content: "]"; color: var(--color-primary-bright); }
+.tag-bracket::before {
+  content: "[";
+  color: var(--color-primary-bright);
+}
+.tag-bracket::after {
+  content: "]";
+  color: var(--color-primary-bright);
+}
 ```
 
 ---
 
 ## 3. Layout grid
 
-| Property | Mobile | Desktop |
-|---|---|---|
-| Container max-width | 100% | 1200px (`--container-max`) |
-| Gutter | 24px (`--container-gutter`) | 32px (`--container-gutter-lg`) |
-| Section vertical rhythm | 80px (`--section-y`) | 128px (`--section-y-lg`) |
-| Grid columns | 4 | 12 (CSS Grid) |
-| Column gap | 16px | 24px |
+| Property                | Mobile                      | Desktop                        |
+| ----------------------- | --------------------------- | ------------------------------ |
+| Container max-width     | 100%                        | 1200px (`--container-max`)     |
+| Gutter                  | 24px (`--container-gutter`) | 32px (`--container-gutter-lg`) |
+| Section vertical rhythm | 80px (`--section-y`)        | 128px (`--section-y-lg`)       |
+| Grid columns            | 4                           | 12 (CSS Grid)                  |
+| Column gap              | 16px                        | 24px                           |
 
 **Hero height:** `min-height: clamp(560px, 80vh, 760px)` — NIE 100vh (dynamiczny viewport mobile).
 
@@ -99,6 +105,7 @@ Prefixes wrapowane w `<span aria-hidden="true">` lub implementowane przez `::bef
 **Hero:** Eyebrow `<span aria-hidden>$</span> clive --help` → H1 mono lowercase + cursor `▊` z CSS blink (`--cursor-blink-duration: 1.06s`, `prefers-reduced-motion` respect) → subhead max 56ch → CTA group (primary "Get Clive" anchor `#install` + secondary "View on GitLab"). Background: `var(--hero-gradient)` + grid SVG `opacity: 0.03`.
 
 **Features:** Eyebrow `// why clive`, H2 `## features`. 6 kart w gridzie, ikony bracket ASCII:
+
 - `[||]` — dual interface
 - `[#]` — beekeeper encryption
 - `[+]` — mouse TUI
@@ -135,6 +142,7 @@ Focus-visible: `box-shadow: var(--shadow-focus-ring)`, border-radius `--tui-radi
 Props: `title?`, `glow?` (dla Hive variant), `as?`, `class?`. Usunieto prop `fade`.
 
 Struktura:
+
 ```html
 <article class="card card--tui" data-has-title="true">
   <span class="card__titlebar" aria-hidden="true"><!-- title --></span>
@@ -143,9 +151,16 @@ Struktura:
 ```
 
 Title bar via pseudo-elements:
+
 ```css
-.card__titlebar::before { content: "╭─ "; color: var(--color-border-bright); }
-.card__titlebar::after  { content: " ─╮"; color: var(--color-border-bright); }
+.card__titlebar::before {
+  content: "╭─ ";
+  color: var(--color-border-bright);
+}
+.card__titlebar::after {
+  content: " ─╮";
+  color: var(--color-border-bright);
+}
 ```
 
 Karta resting: `border: var(--tui-border-dim)` (blue 40%). Hover: `border-color: var(--color-border-bright)` (blue 100%) + `translateY(-1px)`. Zero blur, zero glow box-shadow.
@@ -180,14 +195,22 @@ Variants: `neutral` | `beta` | `success` | `warning` | `danger`. Beta: crimson o
 
 ```css
 @keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 .hero__cursor {
   animation: cursor-blink var(--cursor-blink-duration) step-end infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__cursor { animation: none; opacity: 1; }
+  .hero__cursor {
+    animation: none;
+    opacity: 1;
+  }
 }
 ```
 
@@ -195,14 +218,14 @@ Token: `--cursor-blink-duration: 1.06s`.
 
 ### Animacje per element
 
-| Element | Animacja | Duration | Trigger |
-|---|---|---|---|
-| Hero H1 + sub + CTA | opacity 0→1, translateY 8px→0, stagger 50ms | 600ms | onload |
-| Card hover | translateY 0→-1px, border-color dim→bright | 250ms | hover |
-| Button primary hover | bg shift | 150ms | hover |
-| Button press | translateY 0→1px | 75ms | active |
-| Section reveal | opacity 0→1, translateY 16px→0 | 400ms | `@starting-style` |
-| Beta dot pulse | scale 1→1.6, opacity 0.8→0 (ring) | 1600ms | infinite |
+| Element              | Animacja                                    | Duration | Trigger           |
+| -------------------- | ------------------------------------------- | -------- | ----------------- |
+| Hero H1 + sub + CTA  | opacity 0→1, translateY 8px→0, stagger 50ms | 600ms    | onload            |
+| Card hover           | translateY 0→-1px, border-color dim→bright  | 250ms    | hover             |
+| Button primary hover | bg shift                                    | 150ms    | hover             |
+| Button press         | translateY 0→1px                            | 75ms     | active            |
+| Section reveal       | opacity 0→1, translateY 16px→0              | 400ms    | `@starting-style` |
+| Beta dot pulse       | scale 1→1.6, opacity 0.8→0 (ring)           | 1600ms   | infinite          |
 
 ### NIE rob
 
@@ -260,6 +283,7 @@ CSS: bg `rgba(196,75,110,0.12)`, border 1px `var(--color-accent-danger)` (crimso
 **Zasada:** sparingly — max 3 lokacje.
 
 **Gdzie UZYWAC:**
+
 1. Footer — slowo "Hive" w `--color-hive`
 2. Favicon accent
 3. Network status indicator (v1.1+)
@@ -272,30 +296,30 @@ CSS: bg `rgba(196,75,110,0.12)`, border 1px `var(--color-accent-danger)` (crimso
 
 Nowe tokeny dodane w redesignie 2026-05-07:
 
-| Token | Wartosc | Zastosowanie |
-|---|---|---|
-| `--font-display` | `var(--font-mono)` | Display/headline font — globalny flip do mono |
-| `--cursor-blink-duration` | `1.06s` | Hero cursor animation |
-| `--cursor-glyph-width` | `0.6em` | Cursor `▊` width reserve |
-| `--tui-border` | `1px solid var(--color-border-bright)` | Fully-bright TUI panel border |
-| `--tui-border-dim` | `1px solid color-mix(...40%)` | Dimmed/resting panel border |
-| `--tui-radius` | `var(--radius-xs)` = 2px | Sharp TUI edges (zamiast rounded) |
-| `--tui-title-bar-h` | `1.5rem` | Rezerva wysokosci title bar kart |
-| `--tracking-mono-display` | `-0.02em` | Mono headline letter-spacing |
-| `--leading-mono-display` | `1.08` | Mono headline line-height |
+| Token                     | Wartosc                                | Zastosowanie                                  |
+| ------------------------- | -------------------------------------- | --------------------------------------------- |
+| `--font-display`          | `var(--font-mono)`                     | Display/headline font — globalny flip do mono |
+| `--cursor-blink-duration` | `1.06s`                                | Hero cursor animation                         |
+| `--cursor-glyph-width`    | `0.6em`                                | Cursor `▊` width reserve                      |
+| `--tui-border`            | `1px solid var(--color-border-bright)` | Fully-bright TUI panel border                 |
+| `--tui-border-dim`        | `1px solid color-mix(...40%)`          | Dimmed/resting panel border                   |
+| `--tui-radius`            | `var(--radius-xs)` = 2px               | Sharp TUI edges (zamiast rounded)             |
+| `--tui-title-bar-h`       | `1.5rem`                               | Rezerva wysokosci title bar kart              |
+| `--tracking-mono-display` | `-0.02em`                              | Mono headline letter-spacing                  |
+| `--leading-mono-display`  | `1.08`                                 | Mono headline line-height                     |
 
 ---
 
 ## 11. Performance budgets
 
-| Metric | Budget | Notes |
-|---|---|---|
-| LCP | < 2.0s | Hero H1 text-only (mono font preload obowiazkowy) |
-| CLS | < 0.05 | Aspect-ratio reserve na terminal frame |
-| INP | < 200ms | Tabs: pure JS, brak heavy frameworkow |
-| TBT | < 100ms | 4 mini islandy |
-| Total JS (gzipped) | < 50kb | Astro static + ~25kb realistic |
-| Total CSS (gzipped) | < 20kb | Tailwind 4 JIT + tokens |
+| Metric              | Budget  | Notes                                             |
+| ------------------- | ------- | ------------------------------------------------- |
+| LCP                 | < 2.0s  | Hero H1 text-only (mono font preload obowiazkowy) |
+| CLS                 | < 0.05  | Aspect-ratio reserve na terminal frame            |
+| INP                 | < 200ms | Tabs: pure JS, brak heavy frameworkow             |
+| TBT                 | < 100ms | 4 mini islandy                                    |
+| Total JS (gzipped)  | < 50kb  | Astro static + ~25kb realistic                    |
+| Total CSS (gzipped) | < 20kb  | Tailwind 4 JIT + tokens                           |
 
 **Fonts:** Inter + JetBrains Mono Variable woff2 lokalne, `font-display: swap`, `<link rel="preload">`. **Zakaz zewnetrznych CDN (Google Fonts etc.).**
 

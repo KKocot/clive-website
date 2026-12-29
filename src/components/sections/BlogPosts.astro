@@ -3,12 +3,23 @@ import BlogPostsSolid from "../islands/BlogPosts.tsx";
 import TuiPanel from "../ui/TuiPanel.astro";
 ---
 
-<TuiPanel title="$ open hive.blog/@thebeedevs" statusRight="source: hive blockchain" id="blog" class="blog reveal-scroll" connected="top">
+<TuiPanel
+  title="$ open hive.blog/@thebeedevs"
+  statusRight="source: hive blockchain"
+  id="blog"
+  class="blog reveal-scroll"
+  connected="top"
+>
   <div class="container-x">
     <header class="blog__header reveal">
-      <p class="blog__eyebrow"><span aria-hidden="true">// </span>blog</p>
+      <p class="blog__eyebrow">
+        <span aria-hidden="true">// </span>blog
+      </p>
       <h2 id="blog-heading" class="blog__title">
-        <span class="section-title__prefix" aria-hidden="true">## </span>latest posts
+        <span class="section-title__prefix" aria-hidden="true">
+          ##{" "}
+        </span>
+        latest posts
       </h2>
       <p class="blog__lead">Updates, guides, and announcements from the Clive team.</p>
     </header>

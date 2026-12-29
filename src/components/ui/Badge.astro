@@ -7,25 +7,19 @@ interface Props {
   class?: string;
 }
 
-const {
-  variant = "neutral",
-  pulse = variant === "beta",
-  class: className,
-} = Astro.props;
+const { variant = "neutral", pulse = variant === "beta", class: className } = Astro.props;
 ---
 
 <span
   class:list={["badge", `badge--${variant}`, className]}
   aria-label={variant === "beta" ? "Beta version" : undefined}
 >
-  {
-    pulse && (
-      <span class="badge__pulse" aria-hidden="true">
-        <span class="badge__dot" />
-        <span class="badge__ring" />
-      </span>
-    )
-  }
+  {pulse && (
+    <span class="badge__pulse" aria-hidden="true">
+      <span class="badge__dot" />
+      <span class="badge__ring" />
+    </span>
+  )}
   <slot />
 </span>
 

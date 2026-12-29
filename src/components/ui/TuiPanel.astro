@@ -8,20 +8,18 @@ interface Props {
   connected?: "top" | "bottom" | "both" | "none";
 }
 
-const {
-  title,
-  statusLeft,
-  statusRight,
-  class: className,
-  id,
-  connected = "none",
-} = Astro.props;
+const { title, statusLeft, statusRight, class: className, id, connected = "none" } = Astro.props;
 
 const connectedTop = connected === "top" || connected === "both";
 const connectedBottom = connected === "bottom" || connected === "both";
 
 const hasStatus = !!(statusLeft || statusRight);
-const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.random().toString(36).slice(2, 8)}` : undefined;
+const titleId =
+  title && id
+    ? `${id}-title`
+    : title
+      ? `tui-panel-title-${Math.random().toString(36).slice(2, 8)}`
+      : undefined;
 ---
 
 <section
@@ -42,7 +40,9 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
   {title && (
     <div class="tui-panel__title-row">
       <span class="tui-panel__v-border" aria-hidden="true"></span>
-      <span class="tui-panel__title-text" id={titleId}>{title}</span>
+      <span class="tui-panel__title-text" id={titleId}>
+        {title}
+      </span>
       <span class="tui-panel__v-border" aria-hidden="true"></span>
     </div>
   )}
@@ -107,8 +107,7 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
     width: 100%;
     display: flex;
     flex-direction: column;
-    transition:
-      border-color var(--mode-transition, 300ms) ease;
+    transition: border-color var(--mode-transition, 300ms) ease;
   }
 
   /* ------------------------------------------------------------
@@ -128,8 +127,7 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
     flex: 1;
     height: var(--_border-width);
     background-color: var(--_border-color);
-    transition:
-      background-color var(--mode-transition, 300ms) ease;
+    transition: background-color var(--mode-transition, 300ms) ease;
   }
 
   /* ------------------------------------------------------------
@@ -208,8 +206,7 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
     flex-shrink: 0;
     background-color: var(--_border-color);
     align-self: stretch;
-    transition:
-      background-color var(--mode-transition, 300ms) ease;
+    transition: background-color var(--mode-transition, 300ms) ease;
   }
 
   /* ------------------------------------------------------------
@@ -219,8 +216,7 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
     display: flex;
     align-items: stretch;
     background-color: var(--mode-bg-header, var(--tui-panel-title-bg));
-    transition:
-      background-color var(--mode-transition, 300ms) ease;
+    transition: background-color var(--mode-transition, 300ms) ease;
   }
 
   .tui-panel__title-text {
@@ -267,8 +263,7 @@ const titleId = title && id ? `${id}-title` : title ? `tui-panel-title-${Math.ra
     display: flex;
     align-items: stretch;
     background-color: var(--mode-bg-header, var(--tui-panel-status-bg));
-    transition:
-      background-color var(--mode-transition, 300ms) ease;
+    transition: background-color var(--mode-transition, 300ms) ease;
   }
 
   .tui-panel__status-left {

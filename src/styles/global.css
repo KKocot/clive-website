@@ -186,14 +186,24 @@ video {
  * TYPEWRITER — cursor blink keyframe
  * ============================================================ */
 @keyframes cursor-blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Typewriter reveal — used with clip-path or max-width */
 @keyframes typewriter-reveal {
-  from { max-width: 0; }
-  to { max-width: 100%; }
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 100%;
+  }
 }
 
 /* ============================================================
@@ -204,7 +214,7 @@ video {
 }
 
 .tui-scanlines::after {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   background: repeating-linear-gradient(
@@ -244,8 +254,9 @@ video {
 .reveal-scroll {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity var(--duration-normal) var(--ease-out),
-              transform var(--duration-normal) var(--ease-out);
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
 }
 
 .reveal-scroll--visible {

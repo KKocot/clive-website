@@ -36,8 +36,7 @@ export default function NavbarModeSwitch() {
     let next: number | null = null;
 
     if (e.key === "ArrowRight") next = (idx + 1) % modes.length;
-    else if (e.key === "ArrowLeft")
-      next = (idx - 1 + modes.length) % modes.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + modes.length) % modes.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = modes.length - 1;
 
@@ -50,12 +49,7 @@ export default function NavbarModeSwitch() {
   };
 
   return (
-    <div
-      class="mode-switch"
-      role="tablist"
-      aria-label="Application mode"
-      onKeyDown={handleKeyDown}
-    >
+    <div class="mode-switch" role="tablist" aria-label="Application mode" onKeyDown={handleKeyDown}>
       <div
         class="mode-switch__indicator"
         style={{ transform: mode() === "cli" ? "translateX(100%)" : "translateX(0)" }}

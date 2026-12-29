@@ -95,10 +95,7 @@ export default function TypewriterText(props: TypewriterTextProps) {
   };
 
   return (
-    <span
-      class={`typewriter ${props.class ?? ""}`}
-      aria-label={fullText()}
-    >
+    <span class={`typewriter ${props.class ?? ""}`} aria-label={fullText()}>
       {/* Sizer: visible on SSR, hidden after hydration — prevents CLS */}
       <span
         class="typewriter__sizer"
@@ -106,9 +103,7 @@ export default function TypewriterText(props: TypewriterTextProps) {
         aria-hidden="true"
       >
         {props.text}
-        {props.accentText && (
-          <span class="typewriter__accent">{props.accentText}</span>
-        )}
+        {props.accentText && <span class="typewriter__accent">{props.accentText}</span>}
         <span class="typewriter__cursor typewriter__cursor--blink">{"▊"}</span>
       </span>
 
@@ -125,10 +120,7 @@ export default function TypewriterText(props: TypewriterTextProps) {
           </Show>
         </span>
         <Show when={started()}>
-          <span
-            class="typewriter__cursor"
-            classList={{ "typewriter__cursor--blink": finished() }}
-          >
+          <span class="typewriter__cursor" classList={{ "typewriter__cursor--blink": finished() }}>
             {"▊"}
           </span>
         </Show>

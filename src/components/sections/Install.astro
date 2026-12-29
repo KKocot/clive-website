@@ -76,32 +76,33 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
 <span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true">▌</span></span>`;
 ---
 
-<TuiPanel title="$ bash <(curl -s get.clive.sh)" statusLeft="supported: linux, macos, windows" id="install" class="install reveal-scroll" connected="both">
+<TuiPanel
+  title="$ bash <(curl -s get.clive.sh)"
+  statusLeft="supported: linux, macos, windows"
+  id="install"
+  class="install reveal-scroll"
+  connected="both"
+>
   <div class="container-x">
     <header class="install__header reveal">
-      <p class="install__eyebrow"><span aria-hidden="true">$ </span>get clive</p>
-      <h2 id="install-heading" class="install__title">
-        <span class="section-title__prefix" aria-hidden="true">## </span>install
-      </h2>
-      <p class="install__lead">
-        One command. Pulls Clive and sets up your Beekeeper wallet.
+      <p class="install__eyebrow">
+        <span aria-hidden="true">$ </span>get clive
       </p>
+      <h2 id="install-heading" class="install__title">
+        <span class="section-title__prefix" aria-hidden="true">
+          ##{" "}
+        </span>
+        install
+      </h2>
+      <p class="install__lead">One command. Pulls Clive and sets up your Beekeeper wallet.</p>
     </header>
 
-    <div
-      class="install__prereq"
-      role="note"
-      aria-label="Prerequisite"
-    >
+    <div class="install__prereq" role="note" aria-label="Prerequisite">
       <span class="install__prereq-label">Prerequisite</span>
       <span class="install__prereq-text">
         <strong>Docker</strong> installed and running. The script pulls the
         <code>hiveio/clive</code> image and starts a container.
-        <a
-          href="https://docs.docker.com/get-docker/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener noreferrer">
           Install Docker
           <span aria-hidden="true">↗</span>
         </a>
@@ -115,16 +116,10 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
           <CopyButton client:visible text={INSTALL_CMD} label="Copy" />
         </div>
       </div>
-      <p class="install__note">
-        Works on Linux, macOS, and Windows — Docker required.
-      </p>
+      <p class="install__note">Works on Linux, macOS, and Windows — Docker required.</p>
     </div>
 
-    <div
-      class="install__steps reveal"
-      role="region"
-      aria-label="First steps after install"
-    >
+    <div class="install__steps reveal" role="region" aria-label="First steps after install">
       <h3 class="install__steps-title sr-only">After install — first steps</h3>
       <TerminalFrame
         title="clive ▸ first steps"
@@ -132,7 +127,12 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
         class="install__steps-frame"
         as="div"
       >
-        <WorkflowTabs client:visible panelId="install" tuiHtml={firstStepsHtml} cliHtml={cliStepsHtml} />
+        <WorkflowTabs
+          client:visible
+          panelId="install"
+          tuiHtml={firstStepsHtml}
+          cliHtml={cliStepsHtml}
+        />
       </TerminalFrame>
     </div>
 
@@ -141,12 +141,10 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
         Read full installation guide
         <span aria-hidden="true">↗</span>
       </a>
-      <span class="install__doc-link-sep" aria-hidden="true">·</span>
-      <a
-        href={LINKS.GITLAB_CLI_REFERENCE}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
+      <span class="install__doc-link-sep" aria-hidden="true">
+        ·
+      </span>
+      <a href={LINKS.GITLAB_CLI_REFERENCE} rel="noopener noreferrer" target="_blank">
         Browse all CLI commands
         <span aria-hidden="true">↗</span>
       </a>
@@ -244,7 +242,9 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     color: var(--color-primary-bright);
     text-decoration: none;
     border-bottom: 1px solid transparent;
-    transition: border-color var(--duration-fast) var(--ease-out-quad), color var(--duration-fast) var(--ease-out-quad);
+    transition:
+      border-color var(--duration-fast) var(--ease-out-quad),
+      color var(--duration-fast) var(--ease-out-quad);
     white-space: nowrap;
   }
   .install__prereq-text a:hover {
@@ -315,7 +315,9 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     color: var(--mode-text, var(--color-text));
     background-color: var(--mode-bg, transparent);
     border-radius: var(--radius-md);
-    transition: background-color 300ms ease, color 300ms ease;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
   }
 
   :global(.install-tui__header) {
@@ -329,7 +331,9 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     border-bottom: 1px solid var(--mode-border, var(--color-border-default));
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     font-size: var(--text-xs);
-    transition: background-color 300ms ease, border-color 300ms ease;
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease;
   }
   :global(.install-tui__header-left),
   :global(.install-tui__header-right) {
@@ -468,7 +472,9 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     border: none;
     border-radius: 0;
     min-height: 1.8em;
-    transition: color 300ms ease, background-color 300ms ease;
+    transition:
+      color 300ms ease,
+      background-color 300ms ease;
   }
 
   :global(.install-tui__field--focused .install-tui__input) {
@@ -533,7 +539,9 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     font-size: 0.6875rem;
     color: var(--mode-text-muted, var(--color-text-muted));
     border-radius: 0 0 var(--radius-md) var(--radius-md);
-    transition: background-color 300ms ease, border-color 300ms ease;
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease;
   }
 
   :global(.install-tui__footer-left) {
@@ -557,7 +565,7 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     display: inline-block;
     padding: 0 0.25rem;
     background-color: rgba(255, 166, 43, 0.15);
-    border: 1px solid rgba(255, 166, 43, 0.30);
+    border: 1px solid rgba(255, 166, 43, 0.3);
     border-radius: 2px;
     color: var(--color-accent-warning);
     font-size: 0.9em;
@@ -597,15 +605,29 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     opacity: 0;
     animation: install-step-in var(--duration-normal) var(--ease-out) forwards;
   }
-  :global(.install-step--1) { animation-delay: 0ms; }
-  :global(.install-step--2) { animation-delay: 200ms; }
-  :global(.install-step--3) { animation-delay: 400ms; }
-  :global(.install-step--4) { animation-delay: 600ms; }
-  :global(.install-step--5) { animation-delay: 800ms; }
+  :global(.install-step--1) {
+    animation-delay: 0ms;
+  }
+  :global(.install-step--2) {
+    animation-delay: 200ms;
+  }
+  :global(.install-step--3) {
+    animation-delay: 400ms;
+  }
+  :global(.install-step--4) {
+    animation-delay: 600ms;
+  }
+  :global(.install-step--5) {
+    animation-delay: 800ms;
+  }
 
   @keyframes install-step-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -636,7 +658,9 @@ const cliStepsHtml = `<span class="install-step install-step--1"><span class="t-
     color: var(--color-primary-bright);
     text-decoration: none;
     border-bottom: 1px solid transparent;
-    transition: border-color var(--duration-fast) var(--ease-out-quad), color var(--duration-fast) var(--ease-out-quad);
+    transition:
+      border-color var(--duration-fast) var(--ease-out-quad),
+      color var(--duration-fast) var(--ease-out-quad);
   }
   .install__doc-link a:hover {
     color: var(--color-primary-soft);

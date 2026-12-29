@@ -19,17 +19,17 @@
   /* ============================================================
    * COLORS — Surfaces (real TUI textual-dark, black not navy)
    * ============================================================ */
-  --color-bg: #121212;                    /* page background — TUI black */
-  --color-bg-surface: #1E1E1E;            /* cards, footer, panels */
-  --color-bg-elevated: #242F38;           /* TUI panel — sidebar, footer bg */
-  --color-bg-section-tinted: #1A1A1A;     /* Install section subtle elevation */
-  --color-bg-overlay: rgba(36, 47, 56, 0.50);            /* panel-tinted overlay */
-  --color-bg-overlay-strong: rgba(36, 47, 56, 0.80);
+  --color-bg: #121212; /* page background — TUI black */
+  --color-bg-surface: #1e1e1e; /* cards, footer, panels */
+  --color-bg-elevated: #242f38; /* TUI panel — sidebar, footer bg */
+  --color-bg-section-tinted: #1a1a1a; /* Install section subtle elevation */
+  --color-bg-overlay: rgba(36, 47, 56, 0.5); /* panel-tinted overlay */
+  --color-bg-overlay-strong: rgba(36, 47, 56, 0.8);
 
   /* Panel ladder (TUI lighten/darken steps for hover/active) */
-  --color-panel-darken-1: #141F27;
-  --color-panel-lighten-1: #343F49;
-  --color-panel-lighten-2: #45505A;
+  --color-panel-darken-1: #141f27;
+  --color-panel-lighten-1: #343f49;
+  --color-panel-lighten-2: #45505a;
 
   /* ============================================================
    * COLORS — Text (Textual rgba(255,255,255, opacity) ramp)
@@ -39,18 +39,18 @@
    *   subtle 0.42 -> ~4.6:1 PASS AA (borderline; large text only ideal)
    *   disabled 0.38 -> ~4.1:1 (UI/large only — not body)
    * ============================================================ */
-  --color-text: rgba(255, 255, 255, 0.87);     /* primary copy   — 12.0:1 */
-  --color-text-muted: rgba(255, 255, 255, 0.60); /* secondary    —  6.7:1 */
+  --color-text: rgba(255, 255, 255, 0.87); /* primary copy   — 12.0:1 */
+  --color-text-muted: rgba(255, 255, 255, 0.6); /* secondary    —  6.7:1 */
   --color-text-subtle: rgba(255, 255, 255, 0.42); /* tertiary    —  4.6:1 */
   --color-text-disabled: rgba(255, 255, 255, 0.38); /* UI labels —  4.1:1 */
-  --color-text-inverse: #121212;                /* on light surfaces */
+  --color-text-inverse: #121212; /* on light surfaces */
 
   /* ============================================================
    * COLORS — Borders & dividers (TUI panel-style 1px primary)
    * ============================================================ */
-  --color-border-bright: #0178D4;                       /* solid panel ramka — primary */
-  --color-border-default: color-mix(in srgb, #0178D4 30%, transparent);
-  --color-border-subtle: #191919;                       /* TUI border-blurred */
+  --color-border-bright: #0178d4; /* solid panel ramka — primary */
+  --color-border-default: color-mix(in srgb, #0178d4 30%, transparent);
+  --color-border-subtle: #191919; /* TUI border-blurred */
 
   /* Legacy aliases (mapped to new palette so all components keep working) */
   --color-border: var(--color-border-default);
@@ -60,11 +60,11 @@
   /* ============================================================
    * COLORS — Brand & accents (real Clive TUI primary cool blue)
    * ============================================================ */
-  --color-primary: #0178D4;               /* cool blue — primary CTA, panel border */
-  --color-primary-bright: #368AE9;        /* primary-lighten-1 — values, highlights */
-  --color-primary-soft: #539EFF;          /* primary-lighten-2 — labels secondary */
-  --color-primary-dark: #0065BE;          /* primary-darken-1 — hover/active */
-  --color-secondary: #004578;             /* deep blue — subtle borders/badges */
+  --color-primary: #0178d4; /* cool blue — primary CTA, panel border */
+  --color-primary-bright: #368ae9; /* primary-lighten-1 — values, highlights */
+  --color-primary-soft: #539eff; /* primary-lighten-2 — labels secondary */
+  --color-primary-dark: #0065be; /* primary-darken-1 — hover/active */
+  --color-secondary: #004578; /* deep blue — subtle borders/badges */
 
   /* Legacy accent aliases (mapped to new primary) */
   --color-accent-primary: var(--color-primary);
@@ -79,27 +79,27 @@
    *   danger  #B93C5B  ~3.6:1  fail body (use danger-text for small text)
    *   danger-text #d65878 ~4.7:1 PASS AA
    * ============================================================ */
-  --color-accent-success: #4EBF71;        /* green — UNLOCKED status */
-  --color-accent-warning: #FFA62B;        /* AMBER — TUI hotkey accent (KEY) */
-  --color-accent-danger: #B93C5B;         /* crimson — ALARM, panels */
-  --color-accent-danger-darken: #A32549;  /* error-darken-1 */
-  --color-accent-danger-text: #d65878;    /* lighter shade for small-text AA */
+  --color-accent-success: #4ebf71; /* green — UNLOCKED status */
+  --color-accent-warning: #ffa62b; /* AMBER — TUI hotkey accent (KEY) */
+  --color-accent-danger: #b93c5b; /* crimson — ALARM, panels */
+  --color-accent-danger-darken: #a32549; /* error-darken-1 */
+  --color-accent-danger-text: #d65878; /* lighter shade for small-text AA */
 
   /* Amber accent (explicit alias — TUI hotkeys are SIGNATURE) */
-  --color-accent-amber: #FFA62B;          /* TUI hotkeys (F1/F2/F5/F10) */
-  --color-accent-amber-dim: #cc841f;      /* hover/dim variant */
+  --color-accent-amber: #ffa62b; /* TUI hotkeys (F1/F2/F5/F10) */
+  --color-accent-amber-dim: #cc841f; /* hover/dim variant */
 
   /* Hive brand red — used SPARINGLY (footer anchor, 1 feature card border). */
   --color-hive: #e31337;
-  --color-hive-text: #ff5070;             /* lighter shade for small text AA */
+  --color-hive-text: #ff5070; /* lighter shade for small text AA */
   --color-hive-muted: #b81530;
 
   /* ============================================================
    * COLORS — Tint glows (cards, hero accents) — refit for new palette
    * ============================================================ */
   --tint-blue: rgba(1, 120, 212, 0.25);
-  --tint-cyan: rgba(54, 138, 233, 0.20);
-  --tint-green: rgba(78, 191, 113, 0.20);
+  --tint-cyan: rgba(54, 138, 233, 0.2);
+  --tint-green: rgba(78, 191, 113, 0.2);
   --tint-crimson: rgba(185, 60, 91, 0.18);
   --tint-amber: rgba(255, 166, 43, 0.18);
   --tint-hive: rgba(227, 19, 55, 0.15);
@@ -110,21 +110,25 @@
   --tint-red: var(--tint-crimson);
 
   /* Card bottom-fade overlay (toolstack-style) — refit black bg */
-  --gradient-card-fade: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(18,18,18,1) 100%);
+  --gradient-card-fade: linear-gradient(180deg, rgba(0, 0, 0, 0) 65%, rgba(18, 18, 18, 1) 100%);
 
   /* Hero gradient — 3-stop cool blue dominant on TUI black */
   --hero-gradient:
-    radial-gradient(ellipse 80% 50% at 30% 0%, rgba(1,120,212,0.35), transparent 65%),
-    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(54,138,233,0.18), transparent 70%),
-    radial-gradient(circle at 50% 90%, rgba(1,120,212,0.10), transparent 60%);
+    radial-gradient(ellipse 80% 50% at 30% 0%, rgba(1, 120, 212, 0.35), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(54, 138, 233, 0.18), transparent 70%),
+    radial-gradient(circle at 50% 90%, rgba(1, 120, 212, 0.1), transparent 60%);
   /* Legacy alias */
   --gradient-hero-radial: var(--hero-gradient);
 
   /* ============================================================
    * TYPOGRAPHY — Families
    * ============================================================ */
-  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans:
+    "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
   --font-display: var(--font-mono);
 
   /* ============================================================
@@ -162,95 +166,95 @@
    * TYPOGRAPHY — Size scale (rem, 16px base)
    * Modular: 1.200 (minor third) on body, 1.250 on display
    * ============================================================ */
-  --text-xs:   0.75rem;   /* 12px */
-  --text-sm:   0.875rem;  /* 14px */
-  --text-base: 1rem;      /* 16px */
-  --text-lg:   1.125rem;  /* 18px */
-  --text-xl:   1.25rem;   /* 20px */
-  --text-2xl:  1.5rem;    /* 24px */
-  --text-3xl:  1.875rem;  /* 30px */
-  --text-4xl:  2.25rem;   /* 36px */
-  --text-5xl:  3rem;      /* 48px */
-  --text-6xl:  3.75rem;   /* 60px — hero H1 desktop */
-  --text-7xl:  4.5rem;    /* 72px — XL hero (optional) */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 1.875rem; /* 30px */
+  --text-4xl: 2.25rem; /* 36px */
+  --text-5xl: 3rem; /* 48px */
+  --text-6xl: 3.75rem; /* 60px — hero H1 desktop */
+  --text-7xl: 4.5rem; /* 72px — XL hero (optional) */
 
   /* ============================================================
    * TYPOGRAPHY — Line-height
    * ============================================================ */
-  --leading-none:    1;
-  --leading-tight:   1.15;   /* display */
-  --leading-snug:    1.3;
-  --leading-normal:  1.5;    /* body */
+  --leading-none: 1;
+  --leading-tight: 1.15; /* display */
+  --leading-snug: 1.3;
+  --leading-normal: 1.5; /* body */
   --leading-relaxed: 1.65;
-  --leading-prose:   1.75;   /* MDX article */
+  --leading-prose: 1.75; /* MDX article */
 
   /* ============================================================
    * TYPOGRAPHY — Weight
    * ============================================================ */
-  --font-weight-regular:   400;
-  --font-weight-medium:    500;
-  --font-weight-semibold:  600;
-  --font-weight-bold:      700;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
   /* ============================================================
    * TYPOGRAPHY — Tracking
    * ============================================================ */
-  --tracking-tighter: -0.04em;  /* hero H1 */
-  --tracking-tight:   -0.02em;  /* h2/h3 */
-  --tracking-normal:   0em;
-  --tracking-wide:     0.04em;  /* eyebrow / labels uppercase */
-  --tracking-wider:    0.08em;
+  --tracking-tighter: -0.04em; /* hero H1 */
+  --tracking-tight: -0.02em; /* h2/h3 */
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em; /* eyebrow / labels uppercase */
+  --tracking-wider: 0.08em;
 
   /* ============================================================
    * SPACING — 4px grid (rem)
    * ============================================================ */
-  --space-0:   0;
-  --space-1:   0.25rem;   /*   4px */
-  --space-2:   0.5rem;    /*   8px */
-  --space-3:   0.75rem;   /*  12px */
-  --space-4:   1rem;      /*  16px */
-  --space-5:   1.25rem;   /*  20px */
-  --space-6:   1.5rem;    /*  24px */
-  --space-7:   1.75rem;   /*  28px */
-  --space-8:   2rem;      /*  32px */
-  --space-10:  2.5rem;    /*  40px */
-  --space-12:  3rem;      /*  48px */
-  --space-14:  3.5rem;    /*  56px */
-  --space-16:  4rem;      /*  64px */
-  --space-20:  5rem;      /*  80px */
-  --space-24:  6rem;      /*  96px */
-  --space-28:  7rem;      /* 112px */
-  --space-32:  8rem;      /* 128px */
+  --space-0: 0;
+  --space-1: 0.25rem; /*   4px */
+  --space-2: 0.5rem; /*   8px */
+  --space-3: 0.75rem; /*  12px */
+  --space-4: 1rem; /*  16px */
+  --space-5: 1.25rem; /*  20px */
+  --space-6: 1.5rem; /*  24px */
+  --space-7: 1.75rem; /*  28px */
+  --space-8: 2rem; /*  32px */
+  --space-10: 2.5rem; /*  40px */
+  --space-12: 3rem; /*  48px */
+  --space-14: 3.5rem; /*  56px */
+  --space-16: 4rem; /*  64px */
+  --space-20: 5rem; /*  80px */
+  --space-24: 6rem; /*  96px */
+  --space-28: 7rem; /* 112px */
+  --space-32: 8rem; /* 128px */
 
   /* ============================================================
    * RADII
    * ============================================================ */
-  --radius-xs:   2px;
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   12px;
-  --radius-xl:   16px;
-  --radius-2xl:  20px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
   --radius-full: 9999px;
 
   /* ============================================================
    * SHADOWS — neutral elevation
    * ============================================================ */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.30);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 1px 2px 0 rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 24px -6px rgba(0, 0, 0, 0.55), 0 4px 8px -4px rgba(0, 0, 0, 0.35);
-  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.65), 0 8px 16px -8px rgba(0, 0, 0, 0.40);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.65), 0 8px 16px -8px rgba(0, 0, 0, 0.4);
 
   /* SHADOWS — colored glows (hero CTA, card hover, focus halo) */
-  --shadow-glow-blue:    0 8px 24px rgba(1, 120, 212, 0.35);
-  --shadow-glow-cyan:    0 0 32px -4px rgba(54, 138, 233, 0.45);
-  --shadow-glow-emerald: 0 0 32px -4px rgba(78, 191, 113, 0.40);
-  --shadow-glow-amber:   0 0 32px -4px rgba(255, 166, 43, 0.40);
-  --shadow-glow-crimson: 0 0 32px -4px rgba(185, 60, 91, 0.40);
-  --shadow-glow-hive:    0 0 32px -4px rgba(227, 19, 55, 0.32);
+  --shadow-glow-blue: 0 8px 24px rgba(1, 120, 212, 0.35);
+  --shadow-glow-cyan: 0 0 32px -4px rgba(54, 138, 233, 0.45);
+  --shadow-glow-emerald: 0 0 32px -4px rgba(78, 191, 113, 0.4);
+  --shadow-glow-amber: 0 0 32px -4px rgba(255, 166, 43, 0.4);
+  --shadow-glow-crimson: 0 0 32px -4px rgba(185, 60, 91, 0.4);
+  --shadow-glow-hive: 0 0 32px -4px rgba(227, 19, 55, 0.32);
   /* Legacy alias */
-  --shadow-glow-indigo:  var(--shadow-glow-blue);
+  --shadow-glow-indigo: var(--shadow-glow-blue);
 
   /* Focus ring — universal (use with outline-offset: 2px) */
   --shadow-focus-ring: 0 0 0 3px rgba(1, 120, 212, 0.45);
@@ -259,50 +263,50 @@
    * MOTION — durations
    * ============================================================ */
   --duration-instant: 75ms;
-  --duration-fast:    150ms;   /* hover, micro-feedback */
-  --duration-base:    250ms;   /* card hover, dropdown */
-  --duration-normal:  var(--duration-base);   /* alias — scroll reveals */
-  --duration-slow:    400ms;   /* section reveals */
-  --duration-slower:  600ms;   /* hero entry */
+  --duration-fast: 150ms; /* hover, micro-feedback */
+  --duration-base: 250ms; /* card hover, dropdown */
+  --duration-normal: var(--duration-base); /* alias — scroll reveals */
+  --duration-slow: 400ms; /* section reveals */
+  --duration-slower: 600ms; /* hero entry */
 
   /* MOTION — easing */
-  --ease-linear:        linear;
-  --ease-out:           cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-out-quad:      cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-out-quint:     cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out-expo:      cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quart:  cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-spring-soft:   cubic-bezier(0.34, 1.20, 0.64, 1);
+  --ease-linear: linear;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.2, 0.64, 1);
 
   /* ============================================================
    * BREAKPOINTS — Tailwind 4 (overriding defaults for narrower mobile/tablet)
    * Use as `sm:`, `md:`, `lg:`, `xl:`, `2xl:` in markup.
    * ============================================================ */
-  --breakpoint-sm:  40rem;   /*  640px */
-  --breakpoint-md:  48rem;   /*  768px */
-  --breakpoint-lg:  64rem;   /* 1024px */
-  --breakpoint-xl:  80rem;   /* 1280px */
-  --breakpoint-2xl: 96rem;   /* 1536px */
+  --breakpoint-sm: 40rem; /*  640px */
+  --breakpoint-md: 48rem; /*  768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
 
   /* ============================================================
    * LAYOUT — container & section rhythm
    * ============================================================ */
-  --header-h:             2.5rem;  /*  40px sticky header height */
-  --container-max:        75rem;   /* 1200px content max */
-  --container-gutter:     1.5rem;  /*  24px mobile gutter  */
-  --container-gutter-lg:  2rem;    /*  32px desktop gutter */
-  --section-y:            5rem;    /*  80px mobile vertical rhythm */
-  --section-y-lg:         8rem;    /* 128px desktop vertical rhythm */
+  --header-h: 2.5rem; /*  40px sticky header height */
+  --container-max: 75rem; /* 1200px content max */
+  --container-gutter: 1.5rem; /*  24px mobile gutter  */
+  --container-gutter-lg: 2rem; /*  32px desktop gutter */
+  --section-y: 5rem; /*  80px mobile vertical rhythm */
+  --section-y-lg: 8rem; /* 128px desktop vertical rhythm */
 
   /* ============================================================
    * Z-INDEX
    * ============================================================ */
-  --z-base:      0;
-  --z-sticky:    50;
-  --z-overlay:   100;
-  --z-modal:     200;
-  --z-toast:     300;
-  --z-tooltip:   400;
+  --z-base: 0;
+  --z-sticky: 50;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-tooltip: 400;
 }
 
 /* ==============================================================
@@ -314,7 +318,7 @@
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";  /* Inter: stylistic alternates */
+  font-feature-settings: "ss01", "cv11"; /* Inter: stylistic alternates */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -339,7 +343,7 @@
  * SELECTION — branded cool blue (real TUI primary)
  * ============================================================== */
 ::selection {
-  background-color: rgba(1, 120, 212, 0.40);
+  background-color: rgba(1, 120, 212, 0.4);
   color: #ffffff;
 }
 
@@ -354,12 +358,12 @@
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(1, 120, 212, 0.40);
+  background: rgba(1, 120, 212, 0.4);
   border: 3px solid var(--color-bg);
   border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(1, 120, 212, 0.70);
+  background: rgba(1, 120, 212, 0.7);
 }
 
 /* ==============================================================
@@ -457,8 +461,8 @@
   --color-bg-surface: #111113;
   --color-bg-elevated: #18181a;
   --color-bg-section-tinted: #0c0c0e;
-  --color-bg-overlay: rgba(17, 17, 19, 0.50);
-  --color-bg-overlay-strong: rgba(17, 17, 19, 0.80);
+  --color-bg-overlay: rgba(17, 17, 19, 0.5);
+  --color-bg-overlay-strong: rgba(17, 17, 19, 0.8);
 
   /* Panel ladder — neutral gray */
   --color-panel-darken-1: #0a0a0c;
@@ -467,7 +471,7 @@
 
   /* Borders — neutral slate, NOT blue */
   --color-border-bright: #334155;
-  --color-border-default: rgba(255, 255, 255, 0.10);
+  --color-border-default: rgba(255, 255, 255, 0.1);
   --color-border-subtle: rgba(255, 255, 255, 0.06);
 
   /* Primary — CYAN instead of blue */
@@ -481,7 +485,7 @@
 
   /* Tints — cyan-based, not blue */
   --tint-blue: rgba(34, 211, 238, 0.12);
-  --tint-cyan: rgba(103, 232, 249, 0.10);
+  --tint-cyan: rgba(103, 232, 249, 0.1);
 
   /* Hero gradient — very subtle cyan, not bold blue */
   --hero-gradient:
@@ -490,12 +494,12 @@
     radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.03), transparent 60%);
 
   /* Card fade — to CLI black */
-  --gradient-card-fade: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(9,9,11,1) 100%);
+  --gradient-card-fade: linear-gradient(180deg, rgba(0, 0, 0, 0) 65%, rgba(9, 9, 11, 1) 100%);
 
   /* TUI chrome — neutral */
   --tui-border: 1px solid rgba(255, 255, 255, 0.15);
   --tui-border-dim: 1px solid rgba(255, 255, 255, 0.08);
-  --tui-panel-border-color: rgba(255, 255, 255, 0.10);
+  --tui-panel-border-color: rgba(255, 255, 255, 0.1);
 
   /* Glow — cyan */
   --glow-color: #22d3ee;

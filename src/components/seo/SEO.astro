@@ -69,9 +69,7 @@ const fullTitle = title.includes(SITE_NAME) ? title : `${title}${BRAND_SUFFIX}`;
 
 // Truncate description to 160 chars (search engines clip beyond ~160).
 const trimmedDescription =
-  description.length > 160
-    ? `${description.slice(0, 157).trimEnd()}...`
-    : description;
+  description.length > 160 ? `${description.slice(0, 157).trimEnd()}...` : description;
 
 // JSON-LD payload for the website (used on homepage when jsonLdWebsite=true).
 const websiteSchema = jsonLdWebsite
@@ -112,27 +110,14 @@ const websiteSchema = jsonLdWebsite
 <meta property="og:image" content={absoluteOgImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta
-  property="og:image:alt"
-  content={`${SITE_NAME} — ${trimmedDescription}`}
-/>
+<meta property="og:image:alt" content={`${SITE_NAME} — ${trimmedDescription}`} />
 
 {/* Twitter */}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={trimmedDescription} />
 <meta name="twitter:image" content={absoluteOgImage} />
-<meta
-  name="twitter:image:alt"
-  content={`${SITE_NAME} — ${trimmedDescription}`}
-/>
+<meta name="twitter:image:alt" content={`${SITE_NAME} — ${trimmedDescription}`} />
 
 {/* JSON-LD schema.org */}
-{
-  websiteSchema && (
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(websiteSchema)}
-    />
-  )
-}
+{websiteSchema && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}

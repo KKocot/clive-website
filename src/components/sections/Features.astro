@@ -61,33 +61,30 @@ const features: Feature[] = [
 <TuiPanel title="$ clive --help" id="features" class="features reveal-scroll" connected="bottom">
   <div class="container-x">
     <header class="features__header reveal">
-      <p class="features__eyebrow"><span aria-hidden="true">// </span>why clive</p>
-      <h2 id="features-heading" class="features__title">
-        <span class="section-title__prefix" aria-hidden="true">## </span>features
-      </h2>
-      <p class="features__lead">
-        Built for power users who live in the terminal.
+      <p class="features__eyebrow">
+        <span aria-hidden="true">// </span>why clive
       </p>
+      <h2 id="features-heading" class="features__title">
+        <span class="section-title__prefix" aria-hidden="true">
+          ##{" "}
+        </span>
+        features
+      </h2>
+      <p class="features__lead">Built for power users who live in the terminal.</p>
     </header>
 
     <ul class="features__grid" role="list">
-      {
-        features.map((f, i) => (
-          <li class={`reveal reveal--delay-${(i % 3) + 1}`}>
-            <Card glow={f.glow}>
-              <span
-                class="feature__icon"
-                style={`color: ${f.colorVar}`}
-                aria-hidden="true"
-              >
-                {f.glyph}
-              </span>
-              <h3 class="feature__title">{f.title}</h3>
-              <p class="feature__desc">{f.desc}</p>
-            </Card>
-          </li>
-        ))
-      }
+      {features.map((f, i) => (
+        <li class={`reveal reveal--delay-${(i % 3) + 1}`}>
+          <Card glow={f.glow}>
+            <span class="feature__icon" style={`color: ${f.colorVar}`} aria-hidden="true">
+              {f.glyph}
+            </span>
+            <h3 class="feature__title">{f.title}</h3>
+            <p class="feature__desc">{f.desc}</p>
+          </Card>
+        </li>
+      ))}
     </ul>
   </div>
 </TuiPanel>

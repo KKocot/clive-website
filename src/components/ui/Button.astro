@@ -12,14 +12,7 @@ interface Props extends Omit<HTMLAttributes<"a">, "size"> {
   class?: string;
 }
 
-const {
-  variant = "primary",
-  size = "md",
-  href,
-  type,
-  class: className,
-  ...rest
-} = Astro.props;
+const { variant = "primary", size = "md", href, type, class: className, ...rest } = Astro.props;
 
 const Tag = href ? "a" : "button";
 
@@ -93,7 +86,7 @@ const variantClass: Record<Variant, string> = {
     border-color: var(--color-border-bright);
   }
   .btn--secondary:hover {
-    background-color: rgba(1, 120, 212, 0.10);
+    background-color: rgba(1, 120, 212, 0.1);
     color: var(--color-primary-bright);
     border-color: var(--color-primary-bright);
     text-shadow: var(--glow-intensity) var(--glow-color);

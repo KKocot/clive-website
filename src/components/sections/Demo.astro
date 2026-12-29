@@ -105,9 +105,14 @@ const demoCliHtml = `<span class="t-dim">clive@cli:~/.clive/mapped_host_director
 <TuiPanel title="$ clive --tui" id="preview" class="demo reveal-scroll" connected="both">
   <div class="container-x">
     <header class="demo__header reveal">
-      <p class="demo__eyebrow"><span aria-hidden="true">// </span>see it in action</p>
+      <p class="demo__eyebrow">
+        <span aria-hidden="true">// </span>see it in action
+      </p>
       <h2 id="preview-heading" class="demo__title">
-        <span class="section-title__prefix" aria-hidden="true">## </span>preview
+        <span class="section-title__prefix" aria-hidden="true">
+          ##{" "}
+        </span>
+        preview
       </h2>
       <p class="demo__lead">A typical session: unlock the wallet, sign a transfer, broadcast.</p>
     </header>
@@ -202,7 +207,9 @@ const demoCliHtml = `<span class="t-dim">clive@cli:~/.clive/mapped_host_director
     font-variant-numeric: tabular-nums;
     background-color: var(--mode-bg, transparent);
     border-radius: var(--radius-md);
-    transition: background-color 300ms ease, color 300ms ease;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
   }
 
   /* ============================================================
@@ -216,7 +223,9 @@ const demoCliHtml = `<span class="t-dim">clive@cli:~/.clive/mapped_host_director
     border-bottom: 1px solid var(--mode-border, var(--color-border-default));
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     font-size: var(--text-xs);
-    transition: background-color 300ms ease, border-color 300ms ease;
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease;
   }
   :global(.demo-tui__topbar-seg) {
     padding: var(--space-1) var(--space-2);
@@ -453,7 +462,9 @@ const demoCliHtml = `<span class="t-dim">clive@cli:~/.clive/mapped_host_director
     font-size: 0.6875rem;
     color: var(--mode-text-muted, var(--color-text-muted));
     border-radius: 0 0 var(--radius-md) var(--radius-md);
-    transition: background-color 300ms ease, border-color 300ms ease;
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease;
   }
   :global(.demo-tui__bottombar-left) {
     display: flex;
@@ -477,7 +488,11 @@ const demoCliHtml = `<span class="t-dim">clive@cli:~/.clive/mapped_host_director
    * Responsive — hide right panel details on narrow screens
    * ============================================================ */
   @media (max-width: 25rem) {
-    :global(.demo-tui__topbar-seg:not(.demo-tui__topbar-seg--user):not(.demo-tui__topbar-seg--unlock):not(.demo-tui__topbar-seg--online)) {
+    :global(
+      .demo-tui__topbar-seg:not(.demo-tui__topbar-seg--user):not(.demo-tui__topbar-seg--unlock):not(
+          .demo-tui__topbar-seg--online
+        )
+    ) {
       display: none;
     }
   }

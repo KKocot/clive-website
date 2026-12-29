@@ -29,9 +29,5 @@ export default defineConfig({
       cssMinify: "lightningcss",
     },
   },
-  integrations: [
-    solidJs(),
-    mdx(),
-    sitemap(),
-  ],
+  integrations: [solidJs(), mdx(), sitemap()],
 });

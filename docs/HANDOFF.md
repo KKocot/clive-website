@@ -39,6 +39,7 @@ Skrot wymagan per strona:
 Z istniejacego `node_modules` widze: Astro 5.18.1, Sharp 0.34.5, `@astrojs/sitemap` 3.7.2, Zod 3.25.76. **Nie dodawaj nowych pakietow bez decision w KB.**
 
 **Potrzebne (sprawdz czy juz sa, jesli nie -> instalacja):**
+
 - `astro` 5.18.x (jest)
 - `@astrojs/sitemap` (jest)
 - `tailwindcss` 4.x — CSS-first, **NIE config JS**
@@ -48,6 +49,7 @@ Z istniejacego `node_modules` widze: Astro 5.18.1, Sharp 0.34.5, `@astrojs/sitem
 - `sharp` (jest, do Astro Image)
 
 **ZABRONIONE bez decision:**
+
 - `framer-motion` (nie jest potrzebny — pure CSS)
 - `gsap` (nie jest potrzebny)
 - `swiper`, `embla-carousel` (brak karuzel w designie)
@@ -59,14 +61,16 @@ Z istniejacego `node_modules` widze: Astro 5.18.1, Sharp 0.34.5, `@astrojs/sitem
 ## Stack-specific instructions (Astro 5 + Tailwind 4)
 
 **Tailwind 4 setup** (`astro.config.mjs`):
+
 ```js
-import tailwindcss from '@tailwindcss/vite';
+import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   vite: { plugins: [tailwindcss()] },
 });
 ```
 
 **`global.css`**:
+
 ```css
 @import "tailwindcss";
 @import "./tokens.css";
@@ -74,6 +78,7 @@ export default defineConfig({
 ```
 
 **Tokens w Tailwind klasach** — Tailwind 4 generuje utilities z `@theme` automatycznie:
+
 - `--color-bg` -> `bg-bg`, `text-bg`, `border-bg`
 - `--color-accent-primary` -> `bg-accent-primary`, etc.
 - `--font-mono` -> `font-mono`
@@ -82,6 +87,7 @@ export default defineConfig({
 **Islands hydration:** `client:load` tylko dla MobileNav (potrzebne od razu do interakcji), `client:visible` dla CopyButton i InstallTabs (lazy).
 
 **Shiki integration:** w `astro.config.mjs`:
+
 ```js
 markdown: {
   shikiConfig: { theme: 'github-dark-default', wrap: false }
@@ -93,6 +99,7 @@ markdown: {
 ## A11y test plan
 
 Frontend-developer po implementacji uruchamia (handoff do agenta `ui-harden`):
+
 1. **axe-core** scan (Playwright + `@axe-core/playwright`) — zero violations critical/serious
 2. **Keyboard-only nav test:** od top do bottom przez Tab, sprawdz focus visible na kazdym elemencie, ESC zamyka MobileNav, Enter aktywuje wszystkie buttony
 3. **Screen reader smoke test** (VoiceOver macOS): hero H1 czyta sie pierwszy, nav landmarks rozpoznawalne, beta badge ma label
