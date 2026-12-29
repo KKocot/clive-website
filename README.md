@@ -74,7 +74,7 @@ All hardcoded URLs (GitLab, install scripts, Hive ecosystem) are registered in
 
 ## Deployment
 
-Static build (`dist/`) — uploaded as-is, no SSR runtime required. Node >=22.23.4
+Static build (`dist/`) — uploaded as-is, no SSR runtime required. Node >=24
 at build time. Hosted on **Vercel**, configured in `vercel.json`.
 
 ### Vercel (production)
@@ -97,7 +97,7 @@ Build settings (auto-detected from `vercel.json`):
 - Framework: Astro
 - Build: `pnpm build`
 - Output: `dist`
-- Node: 22 (from `.nvmrc`)
+- Node: 24 (from `.nvmrc`)
 
 Headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy,
 Permissions-Policy, asset cache, sitemap content-type) are declared in
