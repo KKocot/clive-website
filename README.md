@@ -49,8 +49,8 @@ pnpm preview
 ```
 clive-website/
 ├── public/
-│   ├── _headers         # Unused on Vercel (headers live in vercel.json)
-│   ├── _redirects       # Unused on Vercel
+│   ├── _headers         # Cloudflare Pages format; CSP differs from vercel.json
+│   ├── _redirects       # Cloudflare Pages format; no rules defined
 │   ├── favicon.svg
 │   └── og-default.svg   # OpenGraph fallback image
 ├── src/
@@ -63,7 +63,7 @@ clive-website/
 │       ├── tokens.css   # Tailwind 4 @theme design tokens
 │       └── global.css   # @import "tailwindcss" entry point
 ├── astro.config.mjs
-├── vercel.json          # Vercel project config: build settings + headers
+├── vercel.json          # Build settings + headers, applied only when hosted on Vercel
 └── tsconfig.json
 ```
 
@@ -74,43 +74,22 @@ All hardcoded URLs (GitLab, install scripts, Hive ecosystem) are registered in
 
 ## Deployment
 
-Static build (`dist/`) — uploaded as-is, no SSR runtime required. Node >=24
-at build time. Hosted on **Vercel**, configured in `vercel.json`.
+The client hosts and deploys the site. This repository publishes nothing
+automatically: pushes and pull requests do not trigger a deploy.
 
-### Vercel (production)
+- Build: `pnpm build` (Node >=24)
+- Output: `dist/` — static files, no SSR runtime required
 
-The Vercel project is connected to GitHub (`KKocot/clive-website`) — deploys
-are triggered automatically:
-
-- Push to `main` → **production deploy** (`https://clive-website-alpha.vercel.app`,
-  later `clive.openhive.network` once DNS is wired).
-- Push to any other branch → **preview deploy**.
-- Pull request → preview deploy with a unique preview URL posted to the PR.
-
-Manual CLI deploys are still available but unused in the standard flow:
-
-- `pnpm deploy:vercel` — manual production deploy (bypasses Git).
-- `pnpm deploy:vercel:preview` — manual preview deploy.
-
-Build settings (auto-detected from `vercel.json`):
-
-- Framework: Astro
-- Build: `pnpm build`
-- Output: `dist`
-- Node: 24 (from `.nvmrc`)
+### Response headers
 
 Headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy,
-Permissions-Policy, asset cache, sitemap content-type) are declared in
-`vercel.json` — Vercel ignores `public/_headers` and `public/_redirects`.
-
-Custom domain: Vercel dashboard → project → Settings → Domains → Add
-`clive.openhive.network`. CF DNS: `CNAME clive.openhive.network →
-cname.vercel-dns.com` (proxied off — DNS-only — for Vercel-managed SSL).
-Verify `site` in `astro.config.mjs` matches before the first prod deploy so
-sitemap links resolve correctly.
+Permissions-Policy, asset cache, `.wasm` and sitemap content types) are defined
+in `vercel.json`, which takes effect only when the site is hosted on Vercel. On
+any other host, configure the same headers there.
 
 ## Deploy notes
 
-The `site` field in `astro.config.mjs` already points at
-`https://clive.openhive.network`. Update it before the first production
-deploy if the final domain changes.
+- `site` in `astro.config.mjs` points at `https://clive.openhive.network`.
+  Update it before building if the domain changes; sitemap links depend on it.
+- Do not run the `deploy:vercel*` scripts without prior agreement: they would
+  create a new Vercel project.
